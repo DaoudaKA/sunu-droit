@@ -1,0 +1,10 @@
+pymupdf
+faiss-cpu
+transformers
+sentencepiece
+torch
+openai>=1.40
+gradio>=4.0
+python-dotenv>=1.0
+
+ddgs>=9.0
