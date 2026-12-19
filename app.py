@@ -394,6 +394,17 @@ with gr.Blocks(title="Sunu Droit — Assistant juridique du Sénégal") as demo:
                            '<div class="bandeau-jaune">Index non construit : lancez <code>python rag.py index</code>.</div>')
     gr.HTML(avertissement_index)
 
+    carte_chat = gr.Group(elem_classes="card", visible=False)
+    with carte_chat:
+        chat = gr.Chatbot(
+            show_label=False,
+            buttons=["copy", "copy_all"],
+            placeholder="**Bienvenue.** Posez une question sur les textes officiels, ou appuyez sur le micro. "
+                        "Chaque réponse cite ses articles, et vous pouvez télécharger le texte exact.",
+        )
+        statut = gr.HTML("")
+        sources = gr.HTML("")
+
     with gr.Group(elem_classes="card"):
         gr.HTML('<div class="etape-titre"><span class="num">1</span> Poser une question</div>')
         with gr.Row(elem_classes="composer", equal_height=True):
@@ -409,17 +420,6 @@ with gr.Blocks(title="Sunu Droit — Assistant juridique du Sénégal") as demo:
             envoi = gr.Button("Répondre", variant="primary", scale=1, min_width=110, elem_classes="btn-jaune")
         with gr.Row(elem_classes="sugg"):
             suggestions = [gr.Button(q, size="sm", elem_classes="btn-exemple") for q in SUGGESTIONS]
-
-    carte_chat = gr.Group(elem_classes="card", visible=False)
-    with carte_chat:
-        chat = gr.Chatbot(
-            show_label=False,
-            buttons=["copy", "copy_all"],
-            placeholder="**Bienvenue.** Posez une question sur les textes officiels, ou appuyez sur le micro. "
-                        "Chaque réponse cite ses articles, et vous pouvez télécharger le texte exact.",
-        )
-        statut = gr.HTML("")
-        sources = gr.HTML("")
 
     with gr.Accordion("Historique des conversations", open=False):
         with gr.Row():
@@ -445,9 +445,7 @@ with gr.Blocks(title="Sunu Droit — Assistant juridique du Sénégal") as demo:
     envoi.click(None, None, None,
                 js="() => { const b = document.querySelector('.voix-micro .stop-button'); if (b) b.click(); }")
     question.submit(envoyer, inputs=[question, cid, convs], outputs=[chat, cid, convs, liste, statut, sources, question])
-    micro.stop_recording(question_vocale, inputs=[micro, question], outputs=[question, statut, micro]).then(
-        envoyer, inputs=[question, cid, convs],
-        outputs=[chat, cid, convs, liste, statut, sources, question])
+    micro.stop_recording(question_vocale, inputs=[micro, question], outputs=[question, statut, micro])
 
     for bouton, texte in zip(suggestions, SUGGESTIONS):
         bouton.click(lambda t=texte: t, outputs=question).then(
