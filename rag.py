@@ -27,6 +27,14 @@ load_dotenv(RACINE / ".env", override=True)
 # est bloquée par le contrôle d'applications Windows de ce PC : on les désactive.
 os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
+# Réseau d'entreprise ou antivirus qui remplace le certificat HTTPS : Python fait alors confiance
+# au magasin de certificats de Windows. Le paquet « truststore » est facultatif.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 NOM_EMB = "facebook/mcontriever-msmarco"
 # Copie locale facultative (même fichiers que sur Hugging Face), utile sur un réseau lent
 COPIE_LOCALE_EMB = RACINE / "modeles" / "mcontriever-msmarco"

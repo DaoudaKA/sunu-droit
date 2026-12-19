@@ -8,3 +8,5 @@ gradio>=4.0
 python-dotenv>=1.0
 
 ddgs>=9.0
+websockets>=13.0
+numpy
